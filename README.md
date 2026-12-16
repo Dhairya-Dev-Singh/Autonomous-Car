@@ -48,4 +48,4 @@ tests/      Offline tests using recorded or generated frames
 
 ## Status
 
-Clean project scaffold. Hardware-specific integration has not been copied from the earlier workspace or validated in this repository yet.
+ESP32 DIRECT_V1 firmware and a BFMC-derived lane detection/steering preview are implemented. See [lane-following setup and validation](docs/lane-following.md). Six offline regression tests pass; camera calibration and closed-loop motor integration remain pending. This is not yet competition-ready.

@@ -1,0 +1,4 @@
+numpy>=1.24,<3
+opencv-python>=4.8,<5
+scipy>=1.10,<2
+# RealSense live capture additionally requires pyrealsense2 for your Pi OS.

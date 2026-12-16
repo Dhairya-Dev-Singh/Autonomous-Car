@@ -1,3 +1,4 @@
-# Raspberry Pi software
+# Raspberry Pi code
 
-Start with camera acquisition and lane-overlay preview. Keep actuator output disabled until the camera and steering calibration are verified.
+`lane_follow` contains the BFMC-based camera/video preview and steering estimator.
+See [setup](../docs/lane-following.md). It does not send motor commands.
