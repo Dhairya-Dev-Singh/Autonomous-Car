@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local settings and secrets
+.env
+*.local.json
+
+# Captures, model weights, and generated outputs
+*.mp4
+*.avi
+*.bag
+*.pt
+*.onnx
+recordings/
+runs/
+outputs/
+
+# OS/editor files
+.DS_Store
+.vscode/
