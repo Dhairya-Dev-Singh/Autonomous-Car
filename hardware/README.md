@@ -2,6 +2,8 @@
 
 [Project overview](../README.md) · [Build journal](../JOURNAL.md) · [Circuit layout](../docs/journal/circuit.webp)
 
+[Browse individual STEP files](STEP_parts/) · Open a part and select **Download raw file** to import it into CAD. The grouped ZIPs below include the same parts.
+
 ![Printed chassis base with electronics tray](../docs/journal/base.webp)
 
 The 40 STEP files retain the **DKS-Basic / DukeDoks** names from the source folder. Each archive extracts into the same `Car_3D/` folder. Extract all nine in one directory to reconstruct the collection, or choose a group below. Open individual files in a STEP-compatible CAD editor. A and B variants are included.

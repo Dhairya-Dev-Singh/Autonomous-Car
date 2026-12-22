@@ -34,7 +34,7 @@ The first replay writes a video and JSONL log. The second prints proposed comman
 
 ## Mechanical design and wiring
 
-[Browse the Car_3D archives](hardware/) for 40 individual STEP parts from the DukeDoks DKS-Basic design, plus conversion and optimisation reports. Open the parts individually in a STEP-compatible CAD editor.
+[Browse individual STEP files](hardware/STEP_parts/) or [download grouped archives](hardware/) for 40 individual STEP parts from the DukeDoks DKS-Basic design, plus conversion and optimisation reports. Open the parts individually in a STEP-compatible CAD editor.
 
 ![Vehicle circuit concept including motor driver and cutoff](docs/journal/circuit.webp)
 
