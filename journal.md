@@ -10,6 +10,8 @@ created_at: "2026-12-22"
 
 I put this journal together from our build photos, dashboard screenshots, recordings and code. The hours are a suggested breakdown of an 80-hour budget, not a verified timesheet. I grouped the work by stage and used dates only where I had a record. The earlier dashboard and the current repository show different versions of the project.
 
+[Watch the runs](docs/media.md) · [Parts list](BOM.csv) · [Project overview](README.md)
+
 ## 01 · What if the car could find its own way?
 
 **Estimated time: 2 hours** · 2 h cumulative
@@ -38,6 +40,8 @@ We split the work between a Raspberry Pi and an ESP32. The Pi handles the camera
 
 The ESP32 handles the steering servo and drive motor. That gives me a useful place to debug things because I can inspect a steering estimate before asking the wheels to move.
 
+<img src="docs/journal/parts.webp" width="760" alt="Printed components and gears">
+
 ---
 
 ## 04 · 3D modelling the chassis
@@ -48,7 +52,7 @@ The layout starts with the wheels and rear axle. The large gear beside the motor
 
 In the 3D layout I have to leave space for the gear to rotate and for the motor to come out without dismantling the whole car.
 
-<!-- Photo slot: CAD top view and exploded assembly -->
+<img src="docs/journal/base.webp" width="440" alt="Chassis base"> <img src="docs/journal/chassis.webp" width="440" alt="Rolling chassis">
 
 ---
 
@@ -60,7 +64,7 @@ The front of the chassis has a different problem. The servo case stays put while
 
 The mounting holes beside the servo give us some flexibility, but the cable still has to get past the moving parts.
 
-<!-- Photo slot: Servo bracket • image(20261222-171528-42639894).webp -->
+<img src="docs/journal/servo.webp" width="440" alt="Servo mount"> <img src="docs/journal/linkage.webp" width="440" alt="Front steering linkage">
 
 ---
 
@@ -72,7 +76,7 @@ We tried a small tripod at the back of the car. It gave us a way to change the v
 
 The trade-off shows up in almost every onboard recording. We can see a surprising amount of our own car.
 
-<!-- Photo slot: Tripod fit • image(2).webp -->
+<img src="docs/journal/tripod.webp" width="760" alt="Tripod and rear drive">
 
 ---
 
@@ -98,7 +102,7 @@ Once the boards were inside the chassis, the yellow battery connector and the wi
 
 I wanted to keep its terminals accessible with a screwdriver even after fitting the motor.
 
-<!-- Photo slot: Driver terminals • image(3).webp -->
+<img src="docs/journal/driver.webp" width="440" alt="Motor driver"> <img src="docs/journal/wiring.webp" width="440" alt="Terminal wiring">
 
 ---
 
@@ -110,7 +114,7 @@ The two solder tabs sit right beside the rear support. Looking at the close-ups,
 
 A loop of loose wire has very little room before it reaches the gears.
 
-<!-- Photo slot: Motor terminals • image(1).webp and image(20261222-171550).webp -->
+<img src="docs/journal/red.webp" width="293" alt="Red lead"> <img src="docs/journal/black.webp" width="293" alt="Black lead"> <img src="docs/journal/terminals.webp" width="293" alt="Completed motor connections">
 
 ---
 
@@ -122,7 +126,7 @@ The underside of the board is much harder to read once the jumpers are on. I use
 
 A photo of the header helps with orientation, but it still takes a continuity check to confirm the other end.
 
-<!-- Photo slot: Header • image(20261222-171528).webp -->
+<img src="docs/journal/header.webp" width="760" alt="Controller header">
 
 ---
 
@@ -133,6 +137,8 @@ A photo of the header helps with orientation, but it still takes a continuity ch
 I wanted a way to work on the camera without needing the motor controller plugged in. The setup uses a Python virtual environment with access to system packages, OpenCV for the frames and NumPy and SciPy for the lane calculations.
 
 The [Pi setup notes](docs/lane-following.md) keep the commands together.
+
+<img src="docs/journal/assembled.webp" width="760" alt="Assembled Raspberry Pi and cooler">
 
 ---
 
@@ -154,7 +160,7 @@ On 9 December the dashboard had manual and automatic buttons, a steering slider 
 
 What caught my eye was the green line on the right while the page warned that it could not find both boundaries.
 
-<!-- Photo slot: 9 December dashboard -->
+<img src="docs/journal/controls.webp" width="760" alt="Early driving controls">
 
 ---
 
@@ -224,7 +230,7 @@ I used the dashboard view to see how much of the image we could actually use. Th
 
 A purple polygon cuts around the electronics that stick into that band. Moving the tripod means revisiting both settings.
 
-<!-- Photo slot: 16 December • 6.37 PM detection area -->
+<img src="docs/journal/mask.webp" width="760" alt="Vehicle exclusion mask">
 
 ---
 
@@ -236,6 +242,8 @@ The arena has more markings than our practice loop. In the right-lane preview, c
 
 I find the points easier to inspect than a solid mask when a second line branches away.
 
+<img src="docs/journal/dashboard.webp" width="760" alt="Recorded dashboard replay">
+
 ---
 
 ## 21 · Why the preview felt slow
@@ -246,7 +254,7 @@ One screenshot showed 428.6 ms of inference and 2.2 processed frames per second.
 
 At an illustrative 0.5 m/s the car would travel about 21 cm during 428 ms. That calculation made the delay much easier for me to picture.
 
-<!-- Photo slot: 16 December • 6.43 PM performance panel -->
+<img src="docs/journal/latency.webp" width="760" alt="Inference timing">
 
 ---
 
@@ -295,6 +303,8 @@ I can use it to check where the boxes land, but it does not show an autonomous s
 ![Manual preview · crossing and parking marker.](docs/journal/crossing.png)
 
 *Manual preview · crossing and parking marker.*
+
+<img src="docs/journal/track.webp" width="760" alt="Unannotated crossing">
 
 ---
 

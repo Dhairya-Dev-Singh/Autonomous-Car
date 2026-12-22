@@ -1,51 +1,40 @@
-# Autonomous Car
+# Autonomous Car  /  UAMC
 
-Map-free autonomous driving for the UAMC miniature car. This repository starts with a small, reviewable foundation. The earlier development workspace remains separate.
+**Techfest, IIT Bombay · Semifinalist**  
+A four-wheel miniature car with a printed chassis, servo steering and a camera looking forward from the rear of the car.
 
-## Goals
+[Build journal](journal.md) · [Components](BOM.csv) · [Circuit](docs/journal/circuit.svg) · [Video library](docs/media.md) · [Pi setup](docs/lane-following.md)
 
-- Detect the drivable lane from the forward camera.
-- Estimate a lane-relative steering command.
-- Stop for the competition's required signs, crossings, and obstacles.
-- Keep perception and driving decisions on the Raspberry Pi.
-- Keep low-level motor control on the ESP32.
-- Exercise each behavior with recorded camera frames and simulation before hardware runs.
+![Assembled car with the Pi, active cooler, wiring and camera support](docs/journal/assembled.webp)
 
-## Hardware
+## From the bench to the arena
 
-- Raspberry Pi with RealSense D455i forward camera.
-- ESP32 motor and steering controller.
-- Existing vehicle chassis, steering servo, and motor driver.
-- A physical battery cutoff.
+| Mechanical assembly | Camera view | Lane estimate |
+|:---:|:---:|:---:|
+| ![Chassis](docs/journal/chassis.webp) | ![Crossing](docs/journal/track.webp) | ![Overlay](docs/journal/crossing.png) |
+| [Printed parts and steering](journal.md#04--3d-modelling-the-chassis) | [Practice video](docs/journal/video/practice.mp4) | [Arena overlay](docs/journal/video/overlay.mp4) |
 
-Pin assignments, camera geometry, and serial message format must be confirmed against the hardware currently in use before a hardware run.
+The Raspberry Pi processes the RealSense image. The lane detector samples bright markings across the road, fits curves and estimates where to steer. An ESP32 handles motor and servo signals through [DIRECT_V1](firmware/README.md).
 
-## Initial milestones
+The competition recordings show the earlier YOLO dashboard. This repository includes a standalone LaneAssist preview and an offline urban controller. Both let you inspect decisions without moving the car.
 
-1. Document the camera, motor driver, steering range, and Pi-to-ESP32 protocol.
-2. Build a read-only camera preview and save a short sample recording.
-3. Add lane detection and visualize the detected boundaries without sending motor commands.
-4. Validate steering direction and low-speed lane keeping with the wheels raised first.
-5. Add stop-sign, pedestrian-crossing, and obstacle behaviors one at a time.
-6. Run complete track tests and record results.
+## Replay the project
 
-## Repository layout
+From the repository root on Linux or macOS with Python 3 installed, run the following commands.
 
-```text
-docs/       Hardware notes, calibration, and test procedures
-src/        Raspberry Pi perception and driving code
-firmware/   ESP32 controller source and protocol notes
-tests/      Offline tests using recorded or generated frames
+```sh
+python3 -m venv .venv --system-site-packages
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+PYTHONPATH=src python -m lane_follow --source docs/journal/video/plain.mp4 --headless --output outputs/preview.mp4
+PYTHONPATH=src python -m urban docs/example.jsonl
 ```
 
-## Development principles
+The first replay writes a video and JSONL log. The second prints proposed commands. [Urban replay notes](docs/urban.md) explain the supplied observations and scripted manoeuvres.
 
-- Keep secrets, videos, and model weights out of Git.
-- Keep a camera-only preview mode that cannot command the motors.
-- Make drive settings explicit and record calibration changes.
-- Verify the actual ESP32 firmware protocol before changing Pi serial code.
-- Treat simulator results and physical-track results as separate evidence.
+## Rebuilding the car
 
-## Status
-
-ESP32 DIRECT_V1 and [lane preview](docs/lane-following.md) are separate from physical driving. The [urban replay](docs/urban.md) accepts observations or aligned RGB-D recordings and prints proposed commands. It includes experimental sign, signal, crossing and range cues plus scripted manoeuvres. Camera calibration, automatic scene decisions, actuator integration and track validation are pending.
+- [BOM.csv](BOM.csv) lists parts and quantities for one build. Amazon India searches are sourcing leads. Blank USD prices need a confirmed listing. Check model markings, ratings and dimensions before ordering.
+- [Control diagram](docs/journal/circuit.svg) shows signal assignments. Confirm GPIO26 and the power wiring on the actual chassis. The firmware watchdog coasts after 250 ms without a drive command.
+- [Build journal](journal.md) covers assembly, calibration and the timing issues visible in the recordings. The 80 hours are retrospective estimates.
+- [Software guide](docs/README.md) covers the camera preview, test scope and upstream licence.
