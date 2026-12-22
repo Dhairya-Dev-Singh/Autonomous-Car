@@ -42,7 +42,7 @@ The illustration is a layout reference. Verify actual power rails and pin assign
 
 ## Rebuilding the car
 
-- [BOM.csv](BOM.csv) lists parts and quantities for one build. Amazon India searches are sourcing leads. Blank USD prices need a confirmed listing. Check model markings, ratings and dimensions before ordering.
+- [BOM.csv](BOM.csv) lists parts and quantities for one build. [Amazon India price references](docs/prices.md) total USD 373.00 before the camera and shipping. The D455i price remains unconfirmed. Check model markings, ratings and dimensions before ordering.
 - [Control diagram](docs/journal/circuit.svg) shows signal assignments. Confirm GPIO26 and the power wiring on the actual chassis. The firmware watchdog coasts after 250 ms without a drive command.
 - [Build journal](JOURNAL.md) covers assembly, calibration and the timing issues visible in the recordings. The 81.7 hours are retrospective estimates.
 - [Software guide](docs/README.md) covers the camera preview, test scope and upstream licence.
