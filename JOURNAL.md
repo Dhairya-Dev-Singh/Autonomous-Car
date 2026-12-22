@@ -1,328 +1,290 @@
 ---
-title: "UAMC | Building our autonomous car"
+title: "Building our autonomous car"
 author: "Dhairya Dev Singh"
-description: "Building a miniature car for IIT Bombay Techfest with Raspberry Pi vision and ESP32 steering. These 29 retrospective entries include 83.7 estimated hours."
+description: "Using Raspberry pi and ESP32 to build a car for iT Bombay Techfest – there are 29 entries and an estimated 81.7 hours worked."
 created_at: "2026-12-22"
 ---
 
-# December 22: Retrospective · What if the car could find its own way?
+# December 22: Retrospective · What if the car could drive by itself?
 
-> These 29 entries were assembled on December 22 from build photos, recordings and code. The 83.7 hours are retrospective estimates. Dated runs use the recording or screenshot date. Retrospective headings use the writing date.
+> Using Raspberry pi and ESP32 to build a car for iT Bombay Techfest – there are 29 entries and an estimated 81.7 hours worked.
 
-The part of UAMC that got me interested was the bend at the end of a straight. I could tell a car to turn after a few seconds, but moving the starting position would break that trick.
+One section of UAMC particularly interested me – I could instruct a car to turn after a couple of seconds. However, repositioning the car disrupted this.
 
-I wanted the camera to tell us when to turn.
+I wanted the camera to indicate when to turn.
 
-![The car with the Raspberry Pi and camera support installed](docs/journal/assembled.webp)
+![Car with Raspberry pi and camera](docs/journal/assembled.webp)
 
 **Total time spent: 2 hours**
 
-# December 22: Retrospective · Researching lane following
+# December 22: Retrospective · Researching lane tracking
 
-I broke the problem into three questions.
+I identified three key areas to investigate:
 
-Where are the edges of the road? Where should the car aim? How long does it take before the wheels respond? That last question ended up mattering just as much as the first two.
+- Where are the road edges?
+- What should the car point to?
+- How quickly do the car wheels react to a steering instruction?
 
-![Two lane edges and the target path between them](docs/journal/lane.png)
+Later I realised that the third of these was as important as the first two.
+
+![Two road edges and centralised target](docs/journal/lane.png)
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Choosing the electronics
+# December 22: Retrospective · Selecting components
 
-We split the work between a Raspberry Pi and an ESP32. The Pi handles the camera frames.
+I divided tasks between two devices – the Raspberry pi analyses camera images and the ESP32 controls the car’s steering and drive. This allows me to check a proposed steering action before sending it to the car wheels to execute.
 
-The ESP32 handles the steering servo and drive motor. That gives me a useful place to debug things because I can inspect a steering estimate before asking the wheels to move.
-
-![Printed components and gears](docs/journal/parts.webp)
+![Printed parts and gears](docs/journal/parts.webp)
 
 **Total time spent: 2 hours**
 
-# December 22: Retrospective · 3D modelling the chassis
+# December 22: Retrospective · Modelling the car
 
-The layout starts with the wheels and rear axle. The large gear beside the motor takes up more room than it seems to from above.
+The wheel assembly and rear axle form the basis of the car model. However, a large gear close to the motor occupies more space than appears from above.
 
-In the 3D layout I have to leave space for the gear to rotate and for the motor to come out without dismantling the whole car.
+Space has been provided for both rotation of this gear and for the motor to extend from within. [View Car_3D models and two conversion reports – file names indicate their contents.](hardware/)
 
-[Browse the Car_3D archives](hardware/) · 40 individual STEP parts and two conversion reports. The filenames identify the DKS-Basic design by DukeDoks.
+![Base](docs/journal/base.webp)
 
-![Chassis base](docs/journal/base.webp)
-
-![Rolling chassis](docs/journal/chassis.webp)
+![Rolling car](docs/journal/chassis.webp)
 
 **Total time spent: 4 hours**
 
-# December 22: Retrospective · Making room for steering
+# December 22: Retrospective · Providing space for steering
 
-The front of the chassis has a different problem. The servo case stays put while the linkage sweeps across the frame.
+At the front of the car, the servo remains fixed and a bar swings across the car. Fortunately there are holes either side of the servo to provide some adaptability – but the wiring must pass under this swinging bar.
 
-The mounting holes beside the servo give us some flexibility, but the cable still has to get past the moving parts.
+![Servo](docs/journal/servo.webp)
 
-![Servo mount](docs/journal/servo.webp)
-
-![Front steering linkage](docs/journal/linkage.webp)
+![Steering bar](docs/journal/linkage.webp)
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Finding a place for the camera
+# December 22: Retrospective · Positioning the camera
 
-We tried a small tripod at the back of the car. It gave us a way to change the viewing angle quickly.
-
-The trade-off shows up in almost every onboard recording. We can see a surprising amount of our own car.
+Initially I tried to attach a small tripod to the back of the car. This allows me to easily re-orientate the camera. However, almost all videos taken show a considerable amount of our car – so there is a compromise to be made.
 
 ![Tripod and rear drive](docs/journal/tripod.webp)
 
-**Total time spent: 3 hours**
+**Total time spent: 1 hour**
 
-# December 22: Retrospective · Circuit selection
+# December 22: Retrospective · Choosing circuits
 
-I drew the connections around the signals we actually need. Steering takes one output.
+Connections were organised to utilise only those signals required. Steering uses one of these.
 
-The motor driver has separate forward, reverse and enable lines. I left a star beside GPIO26 because the original firmware still calls that connection unconfirmed.
+The motor driver provides three lines – for forward, reverse and to activate the motor.
 
-![Circuit layout with the Pi, ESP32, motor driver, servo, converter and cutoff](docs/journal/circuit.webp)
+![Circuit incorporating Raspberry pi, ESP32, motor driver, servo and converter (and cut-off)](docs/journal/circuit.webp)
 
-*Concept layout. Check power connections and pin assignments against the hardware before wiring.*
-
-[ESP32 signal map](docs/journal/circuit.svg)
+[ESP32 signal connections](docs/journal/circuit.svg)
 
 **Total time spent: 2 hours**
 
-# December 22: Retrospective · Fitting the electronics
+# December 22: Retrospective · Installing components
 
-Once the boards were inside the chassis, the yellow battery connector and the wires took up a good chunk of the remaining space. The blue driver board sits down inside the tray.
+After putting the components into the car, both the yellow power connection and wires occupied a considerable amount of space. The blue motor controller then fits into a slot in the car.
 
-I wanted to keep its terminals accessible with a screwdriver even after fitting the motor.
+I also wanted to retain easy access to the controller’s connections (for use with a screwdriver) even after fitting the drive.
 
-![Motor driver](docs/journal/driver.webp)
+![Motor controller](docs/journal/driver.webp)
 
-![Terminal wiring](docs/journal/wiring.webp)
+![Connections](docs/journal/wiring.webp)
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Soldering the motor leads
+# December 22: Retrospective · Soldering motor connections
 
-The two solder tabs sit right beside the rear support. Looking at the close-ups, I can see why the wire route matters here.
+The two soldering points are adjacent to the rear of the car – and I can see why. There is very little space for a length of wire to reach the gears.
 
-A loop of loose wire has very little room before it reaches the gears.
+![Red wire](docs/journal/red.webp)
 
-![Red lead](docs/journal/red.webp)
+![Black wire](docs/journal/black.webp)
 
-![Black lead](docs/journal/black.webp)
-
-![Completed motor connections](docs/journal/terminals.webp)
+![Motor connections](docs/journal/terminals.webp)
 
 **Total time spent: 1 hour**
 
-# December 22: Retrospective · Sorting out the ESP32 pins
+# December 22: Retrospective · ESP32 pins
 
-The underside of the board is much harder to read once the jumpers are on. I used the firmware pin list as a reference for the harness.
+With the connectors fitted, the bottom of the ESP32 is less easy to interpret. I used the list of pins recognised by the firmware to help identify connections. A picture of the connector also proved helpful, but I still needed to test continuity to verify the far end.
 
-A photo of the header helps with orientation, but it still takes a continuity check to confirm the other end.
-
-![Controller header](docs/journal/header.webp)
+![Controller connector](docs/journal/header.webp)
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Setting up the Raspberry Pi
+# December 22: Retrospective · Raspberry pi
 
-I wanted a way to work on the camera without needing the motor controller plugged in. The setup uses a Python virtual environment with access to system packages, OpenCV for the frames and NumPy and SciPy for the lane calculations.
+To avoid having to connect the motor controller when working on the camera, I created a Python ‘virtual’ environment which grants access to both system and additional packages. OpenCV is used to process camera images and NumPy and SciPy are used for analysing lanes.
 
-The [Pi setup notes](docs/lane-following.md) keep the commands together.
+[Notes on Raspberry pi set-up](docs/lane-following.md)
 
-![Assembled Raspberry Pi and cooler](docs/journal/assembled.webp)
-
-**Total time spent: 3 hours**
-
-# December 22: Retrospective · Getting a picture from the RealSense
-
-The first useful output was just a colour image. There are two ways to get one in our preview, through the Linux video device or through the RealSense SDK.
-
-I kept RGB and depth separate in my notes because a colour recording alone cannot tell me how far away an obstacle was.
-
-![Forward camera view approaching a marked crossing](docs/journal/track.webp)
+![Assembled Raspberry pi and cooling unit](docs/journal/assembled.webp)
 
 **Total time spent: 3 hours**
 
-# December 9: Our first driving page
+# December 22: Retrospective · Obtaining images from RealSense
 
-On 9 December the dashboard had manual and automatic buttons, a steering slider and a speed limit of 30%. One screenshot shows 86° on the slider.
+Initially I obtained a colour image – there are two methods of doing this: using the Linux video interface and using the RealSense software development kit.
 
-What caught my eye was the green line on the right while the page warned that it could not find both boundaries.
+I separated RGB and depth information as a colour image does not provide information regarding distances to objects.
 
-![Early driving controls](docs/journal/controls.webp)
+![Approaching a marked road crossing](docs/journal/track.webp)
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Drawing a path between two lines
+# December 9: Our first drive
 
-On a straight section the blue and orange lines follow the tape quite closely. The green line joins the estimated centres.
+On the 9th December both manual and AUTO modes were available along with a steering control and maximum speed of 30%. One image shows 86° on the steering control.
 
-I like this frame because the seam across the floor is obvious too. A detector looking for bright edges has plenty of other things to pick up.
+Of particular interest was a green line on the right hand side of the screen whilst being informed that both road edges could not be recognised.
 
-![Practice straight with both edges and the estimated centre.](docs/journal/lane.png)
+![Early drive controls](docs/journal/controls.webp)
 
-*Practice straight with both edges and the estimated centre.*
+**Total time spent: 3 hours**
+
+# December 22: Retrospective · Drawing between road edges
+
+On sections of straight road both blue and orange lines follow the road tape well. The green line connects estimated mid-points. I especially liked this image as I could also recognise the floor joint. A light edge recognition function identifies many items besides the road edges.
+
+![Both road edges and centre line estimates](docs/journal/lane.png)
 
 **Total time spent: 4 hours**
 
-# December 13: Taking the first bend
+# December 13: Taking the first turn
 
-The 13 December clip starts with both boundaries visible. A second in, the left edge bends sharply and the green path changes direction above the front wheels.
+Both road edges are recognised initially. However, just one second later the left edge makes a sharp turn and the green line alters direction above the front of the car.
 
-I kept this frame because a steering target near the bumper and one farther ahead would give very different answers.
+I retained this image as if a steering instruction were sent both close to and further away from the front of the car then very different responses would occur.
 
-![13 December · looking into the bend from behind the chassis.](docs/journal/turn.png)
-
-*13 December · looking into the bend from behind the chassis.*
+![13th December – viewing into a turn from behind](docs/journal/turn.png)
 
 **Total time spent: 3 hours**
 
-# December 13: Where the lane disappears
+# December 13: When the lane is lost
 
-At about five seconds in the 12:48 recording, the label reads NONE and the camera is looking at the floor beyond the mat. That frame alone cannot tell me whether the detector lost the line first or the car had already steered wide.
+Around 5 seconds into the 12.48 minute video, ‘NONE’ appears and the camera is pointing at the floor beyond a mat. Alone this does not inform me whether the line was lost before, or if the car had already turned wide. Both prior images and associated commands will be needed.
 
-I need the preceding frames and matching commands.
-
-![12:48 run at five seconds with the lane indicator reading NONE](docs/journal/lane-loss.png)
+![12.48 minute video – 5 seconds in (lane indicator: NONE)](docs/journal/lane-loss.png)
 
 **Total time spent: 3 hours**
 
-# December 13: Comparing the second run
+# December 13: Comparing second run
 
-The 12:37 recording gave me another example. Around eleven seconds the overlay says PARTIAL.
+Another example was obtained from the 12.37 minute video. Around 11 seconds in ‘PARTiAL’ appears. Later – around 17.5 seconds – ‘NONE’ appears. Again I want to retain these images as a static image from a straight section makes it appear that the issue has been overcome.
 
-By roughly seventeen and a half seconds it says NONE. I want to keep these transitions in the replay set because a still from the straight section makes the problem look solved.
-
-![12:37 run with only partial lane coverage](docs/journal/partial.png)
+![12.37 minute video – partially recognised lane](docs/journal/partial.png)
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Trying YOLO segmentation
+# December 22: Retrospective · Trying YOLO
 
-The short Raspberry Pi clips show the same patch of track with different overlays. With the coloured mask visible I can see patches on the floor outside the lane.
+Short Raspberry pi videos show the same area of track but with different overlays. With the coloured overlay I can recognise areas on the floor outside the recognised track area. Switching back to the non-overlaid image makes it easier to recognise which items are part of the track.
 
-Switching back to the plain image makes it easier to tell which marks belong to the track.
-
-![Segmentation overlay on the indoor track](docs/journal/segmentation.png)
+![Segmentation overlay – indoor track](docs/journal/segmentation.png)
 
 **Total time spent: 3 hours**
 
-# December 16: Masking our own car
+# December 16: Masking our car
 
-I used the dashboard view to see how much of the image we could actually use. The detection band runs from 35% to 70% of the frame height.
+Again using the dashboard I saw how much of an image could be utilised. The line detection spans from 35% to 70% of the image height. A purple shape encloses the parts of the components which intrude into this area. When re-positioning the camera tripod I re-checked these.
 
-A purple polygon cuts around the electronics that stick into that band. Moving the tripod means revisiting both settings.
-
-![Vehicle exclusion mask](docs/journal/mask.webp)
+![Car exclusion mask](docs/journal/mask.webp)
 
 **Total time spent: 2 hours**
 
-# December 16: Choosing the right lane
+# December 16: Choosing lanes
 
-The arena has more markings than our practice loop. In the right-lane preview, cyan and amber points mark the selected pair and green points show the target.
+More markings are present in the real competition area than in our test area. Cyan and amber circles identify the chosen road edges and green circles identify where the car should point.
 
-I find the points easier to inspect than a solid mask when a second line branches away.
+I found it easier to recognise these than to analyse a coloured mask especially where a second road line diverges from the main line.
 
-![Recorded dashboard replay](docs/journal/dashboard.webp)
+![Dashboard replay](docs/journal/dashboard.webp)
 
 **Total time spent: 2 hours**
 
-# December 16: Why the preview felt slow
+# December 16: Why the preview seemed slow
 
-One screenshot showed 428.6 ms of inference and 2.2 processed frames per second. Another showed 427.5 ms and 2.3 FPS.
+One image indicated that inference was taking 4286 ms and 22 frames were analysed per second. Another indicated 4275 ms and 23 frames/sec. At a typical speed of 0.5 metres per second the car would move around 21cm during 428ms – making it much easier to appreciate the delay.
 
-At an illustrative 0.5 m/s the car would travel about 21 cm during 428 ms. That calculation made the delay much easier for me to picture.
-
-![Inference timing](docs/journal/latency.webp)
+![Inference](docs/journal/latency.webp)
 
 **Total time spent: 4 hours**
 
-# December 16: Two different serial errors
+# December 16: Two distinct serial problems
 
-The earlier screenshot says the firmware identity did not match DIRECT_V1. Six minutes later the page shows an input/output write error.
+Earlier, ‘Firmware not recognised – DiRECT_V1’ appeared. Then, six minutes later, an ‘input/output’ write error is shown. As mentioned previously, both messages relate to different aspects – one relates to the response we expected and the other to sending information to the device. Neither confirms that a problem has been resolved.
 
-I kept both messages because one concerns the reply we expected and the other concerns writing to the device. Neither screenshot confirms a successful fix.
-
-![Dashboard showing the write error below the timing panel](docs/journal/latency.webp)
+![Dashboard showing write error beneath inference information](docs/journal/latency.webp)
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · What happens when messages stop?
+# December 22: Retrospective · Messages not received
 
-I went back to the [ESP32 protocol](firmware/README.md). The firmware stops driving after 250 ms without a fresh command. Our slower inference snapshots exceeded that window.
+Returning to the [ESP32 specification](firmware/README.md) I learnt that the firmware halts providing steering commands after 250 ms where no new command is received. My slower images exceeded this period.
 
-Sending just one command per processed frame would leave gaps. Repeating an old command blindly would hide the stale camera data.
+If only one command was sent per analysed image then periods would occur when no command was sent. Sending an old command would obscure old camera information.
 
-![Signal path from the Raspberry Pi to the ESP32 and driver](docs/journal/circuit.svg)
-
-**Total time spent: 3 hours**
-
-# December 22: Retrospective · The checkerboard in simulation
-
-The simulator starts with a checkerboard right across the road. At node 263 the display reads LOST despite the two white edges beyond the squares.
-
-This gave me a very specific scene to revisit when changing how the detector chooses lane points.
-
-![Simulator · checkerboard at node 263.](docs/journal/checker.png)
-
-*Simulator · checkerboard at node 263.*
+![Signal flow from Raspberry pi to ESP32 and motor controller.](docs/journal/circuit.svg)
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Looking at the crossing
+# December 22: Retrospective · Checkerboard
 
-This recording has a small car on the left, a striped crossing ahead and a parking marker farther up the road. The overlay reads MANUAL and zero throttle.
+At the start of a simulation the road is covered with a checkerboard pattern. However, at node 263 ‘LOST’ is displayed even though there are two white road edges beyond the checkers. This allowed me to re-examine how the line recognising function selects road points when modifying my approach.
 
-I can use it to check where the boxes land, but it does not show an autonomous stop.
-
-![Manual preview · crossing and parking marker.](docs/journal/crossing.png)
-
-*Manual preview · crossing and parking marker.*
-
-![Unannotated crossing](docs/journal/track.webp)
+![Simulator – checkerboard at node 263](docs/journal/checker.png)
 
 **Total time spent: 3 hours**
 
-# December 16: The arena through our camera
+# December 22: Retrospective · Examining a road crossing
 
-In the arena clip the display reads AUTO DRIVE. There is a fork in the white markings on the right and the coloured contours spread well outside the selected path.
+A small car is on the left and ahead there is a striped road crossing. Further up the road there is a parking sign. The dashboard indicates MANUAL mode and zero throttle.
 
-I kept this view beside the practice turn because the extra markings change what counts as a plausible lane.
+Whilst allowing me to re-examine where recognised areas are positioned, this does not show autonomous stopping.
 
-![Arena run · lane selection at a fork.](docs/journal/arena.png)
+![Manual preview – road crossing and parking sign](docs/journal/crossing.png)
 
-*Arena run · lane selection at a fork.*
+![Unlabelled road crossing](docs/journal/track.webp)
+
+**Total time spent: 3 hours**
+
+# December 16: Arena viewed by our car
+
+At the start of this arena video, ‘AUTO DRiVE’ is shown. To the right there is a split in the white road markings and the coloured lines extend well beyond the recognised road area. I saved this image (and a further turn image) as additional road markings affect what constitutes an acceptable road area.
+
+![Arena – road area selection at split](docs/journal/arena.png)
 
 **Total time spent: 4 hours**
 
-# December 22: Retrospective · Going back to a simpler detector
+# December 22: Retrospective · Returning to a basic line recogniser
 
-The newer repository includes a [LaneAssist baseline](docs/lane-following.md). It looks for brightness peaks along rows and fits curves through groups of points.
+A new version of our project contains a [LaneAssist](docs/lane-following.md) which identifies bright areas along horizontal lines and then fits curves to sets of these points. In the recorded analysis 80 out of 300 images passed this test – however, I still require labelled images to determine how many of these were correct.
 
-In the documented replay, 80 of 300 frames passed its confidence check. I still need labelled frames to know how many paths were actually right.
-
-![Unannotated track frame for the LaneAssist replay](docs/journal/plain.png)
+![Unlabelled track image for LaneAssist analysis](docs/journal/plain.png)
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · What I took away from UAMC
+# December 22: Retrospective · Lessons learnt
 
-Reaching the semifinals at IIT Bombay was a highlight. The clip I keep coming back to is the one where BOTH becomes NONE.
+Making it to the semi-finals at iT Bombay was a proud moment. One video that I frequently re-watch is where BOTH becomes NONE.
 
-For the next run I want the image, steering request and ESP32 reply on the same timeline. The [offline controller](docs/urban.md) gives us a place to examine decisions while parking, passing and roundabouts are still scripted.
+For a subsequent run I wish to have the video, steering command and ESP32 response all displayed in synchronisation. Whilst parking, crossings and roundabouts are still pre-programmed, the [offline controller](docs/urban.md) provides a location to analyse decisions.
 
-![Onboard recording from the arena](docs/journal/arena-run.png)
+![On-board arena video](docs/journal/arena-run.png)
 
 **Total time spent: 2 hours**
 
-# December 22: Setting up the GitHub repository
+# December 22: Creating a GitHub site
 
-I wanted someone opening the repo to be able to follow the build from the first printed part to the camera view on the track. I put the Pi code in `src/`, the ESP32 sketch in `firmware/` and the recordings alongside the build notes in `docs/`.
+I wanted to allow others to follow our progress from initial printed components through to the camera view on the test track. Raspberry pi code is in the ‘src/’ directory and ESP32 code in ‘firmware/’. Video recordings are stored in the same folder as the project notes – both in the ‘docs/’ directory.
 
-I brought the replay work onto `main`, added the [parts list](BOM.csv) and linked the [recordings](docs/media.md) from the README. Renaming the journal to `JOURNAL.md` meant updating the links too. The screenshot shows the repository just after that rename.
+I added my analysis files to the ‘main’ branch and included both a [parts list](BOM.csv) and links to the [video recordings](docs/media.md) in the README. As mentioned, I renamed the journal file to ‘JOURNAL.md’ and so updated relevant links. The screenshot shows the state of the site immediately following this renaming.
 
-![GitHub repository on 22 December with one branch and the renamed journal](docs/journal/github.webp)
+[View GitHub site](https://github.com/Dhairya-Dev-Singh/Autonomous-Car) (22nd December – one branch and renamed journal) .
 
-[Watch the runs](docs/media.md) · [Parts list](BOM.csv) · [Project overview](README.md)
+![GitHub site](docs/journal/github.webp)
+
+[Watch runs](docs/media.md) | [Parts list](BOM.csv) | [Project summary](README.md)
 
 **Total time spent: 3.7 hours**

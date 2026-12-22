@@ -12,7 +12,7 @@ A four-wheel miniature car with a printed chassis, servo steering and a camera l
 | Mechanical assembly | Camera view | Lane estimate |
 |:---:|:---:|:---:|
 | ![Chassis](docs/journal/chassis.webp) | ![Crossing](docs/journal/track.webp) | ![Overlay](docs/journal/crossing.png) |
-| [Printed parts and steering](JOURNAL.md#december-22-retrospective--3d-modelling-the-chassis) | [Practice video](docs/journal/video/practice.mp4) | [Arena overlay](docs/journal/video/overlay.mp4) |
+| [Printed parts and steering](JOURNAL.md#december-22-retrospective--modelling-the-car) | [Practice video](docs/journal/video/practice.mp4) | [Arena overlay](docs/journal/video/overlay.mp4) |
 
 The Raspberry Pi processes the RealSense image. The lane detector samples bright markings across the road, fits curves and estimates where to steer. An ESP32 handles motor and servo signals through [DIRECT_V1](firmware/README.md).
 
@@ -44,5 +44,5 @@ The illustration is a layout reference. Verify actual power rails and pin assign
 
 - [BOM.csv](BOM.csv) lists parts and quantities for one build. Amazon India searches are sourcing leads. Blank USD prices need a confirmed listing. Check model markings, ratings and dimensions before ordering.
 - [Control diagram](docs/journal/circuit.svg) shows signal assignments. Confirm GPIO26 and the power wiring on the actual chassis. The firmware watchdog coasts after 250 ms without a drive command.
-- [Build journal](JOURNAL.md) covers assembly, calibration and the timing issues visible in the recordings. The 83.7 hours are retrospective estimates.
+- [Build journal](JOURNAL.md) covers assembly, calibration and the timing issues visible in the recordings. The 81.7 hours are retrospective estimates.
 - [Software guide](docs/README.md) covers the camera preview, test scope and upstream licence.
