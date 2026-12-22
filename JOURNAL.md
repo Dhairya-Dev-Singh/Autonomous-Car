@@ -5,7 +5,7 @@ description: "Using Raspberry pi and ESP32 to build a car for iT Bombay Techfest
 created_at: "2026-12-22"
 ---
 
-# December 22: Retrospective · What if the car could drive by itself?
+# What if the car could drive by itself?
 
 > Using Raspberry pi and ESP32 to build a car for iT Bombay Techfest – there are 29 entries and an estimated 81.7 hours worked.
 
@@ -17,7 +17,7 @@ I wanted the camera to indicate when to turn.
 
 **Total time spent: 2 hours**
 
-# December 22: Retrospective · Researching lane tracking
+# Researching lane tracking
 
 I identified three key areas to investigate:
 
@@ -31,7 +31,7 @@ Later I realised that the third of these was as important as the first two.
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Selecting components
+# Selecting components
 
 I divided tasks between two devices – the Raspberry pi analyses camera images and the ESP32 controls the car’s steering and drive. This allows me to check a proposed steering action before sending it to the car wheels to execute.
 
@@ -39,7 +39,7 @@ I divided tasks between two devices – the Raspberry pi analyses camera images 
 
 **Total time spent: 2 hours**
 
-# December 22: Retrospective · Modelling the car
+# Modelling the car
 
 The wheel assembly and rear axle form the basis of the car model. However, a large gear close to the motor occupies more space than appears from above.
 
@@ -51,7 +51,7 @@ Space has been provided for both rotation of this gear and for the motor to exte
 
 **Total time spent: 4 hours**
 
-# December 22: Retrospective · Providing space for steering
+# Providing space for steering
 
 At the front of the car, the servo remains fixed and a bar swings across the car. Fortunately there are holes either side of the servo to provide some adaptability – but the wiring must pass under this swinging bar.
 
@@ -61,7 +61,7 @@ At the front of the car, the servo remains fixed and a bar swings across the car
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Positioning the camera
+# Positioning the camera
 
 Initially I tried to attach a small tripod to the back of the car. This allows me to easily re-orientate the camera. However, almost all videos taken show a considerable amount of our car – so there is a compromise to be made.
 
@@ -69,7 +69,7 @@ Initially I tried to attach a small tripod to the back of the car. This allows m
 
 **Total time spent: 1 hour**
 
-# December 22: Retrospective · Choosing circuits
+# Choosing circuits
 
 Connections were organised to utilise only those signals required. Steering uses one of these.
 
@@ -81,7 +81,7 @@ The motor driver provides three lines – for forward, reverse and to activate t
 
 **Total time spent: 2 hours**
 
-# December 22: Retrospective · Installing components
+# Installing components
 
 After putting the components into the car, both the yellow power connection and wires occupied a considerable amount of space. The blue motor controller then fits into a slot in the car.
 
@@ -93,7 +93,7 @@ I also wanted to retain easy access to the controller’s connections (for use w
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Soldering motor connections
+# Soldering motor connections
 
 The two soldering points are adjacent to the rear of the car – and I can see why. There is very little space for a length of wire to reach the gears.
 
@@ -105,7 +105,7 @@ The two soldering points are adjacent to the rear of the car – and I can see w
 
 **Total time spent: 1 hour**
 
-# December 22: Retrospective · ESP32 pins
+# ESP32 pins
 
 With the connectors fitted, the bottom of the ESP32 is less easy to interpret. I used the list of pins recognised by the firmware to help identify connections. A picture of the connector also proved helpful, but I still needed to test continuity to verify the far end.
 
@@ -113,7 +113,7 @@ With the connectors fitted, the bottom of the ESP32 is less easy to interpret. I
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Raspberry pi
+# Raspberry pi
 
 To avoid having to connect the motor controller when working on the camera, I created a Python ‘virtual’ environment which grants access to both system and additional packages. OpenCV is used to process camera images and NumPy and SciPy are used for analysing lanes.
 
@@ -123,7 +123,7 @@ To avoid having to connect the motor controller when working on the camera, I cr
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Obtaining images from RealSense
+# Obtaining images from RealSense
 
 Initially I obtained a colour image – there are two methods of doing this: using the Linux video interface and using the RealSense software development kit.
 
@@ -143,7 +143,7 @@ Of particular interest was a green line on the right hand side of the screen whi
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Drawing between road edges
+# Drawing between road edges
 
 On sections of straight road both blue and orange lines follow the road tape well. The green line connects estimated mid-points. I especially liked this image as I could also recognise the floor joint. A light edge recognition function identifies many items besides the road edges.
 
@@ -177,7 +177,7 @@ Another example was obtained from the 12.37 minute video. Around 11 seconds in �
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Trying YOLO
+# Trying YOLO
 
 Short Raspberry pi videos show the same area of track but with different overlays. With the coloured overlay I can recognise areas on the floor outside the recognised track area. Switching back to the non-overlaid image makes it easier to recognise which items are part of the track.
 
@@ -219,17 +219,18 @@ Earlier, ‘Firmware not recognised – DiRECT_V1’ appeared. Then, six minutes
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Messages not received
+# Messages not received
 
 Returning to the [ESP32 specification](firmware/README.md) I learnt that the firmware halts providing steering commands after 250 ms where no new command is received. My slower images exceeded this period.
 
 If only one command was sent per analysed image then periods would occur when no command was sent. Sending an old command would obscure old camera information.
 
-![Signal flow from Raspberry pi to ESP32 and motor controller.](docs/journal/circuit.svg)
+<img width="1676" height="816" alt="image" src="https://github.com/user-attachments/assets/86c0d972-af80-4319-9e57-9a310f044117" />
+
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Checkerboard
+# Checkerboard
 
 At the start of a simulation the road is covered with a checkerboard pattern. However, at node 263 ‘LOST’ is displayed even though there are two white road edges beyond the checkers. This allowed me to re-examine how the line recognising function selects road points when modifying my approach.
 
@@ -237,7 +238,7 @@ At the start of a simulation the road is covered with a checkerboard pattern. Ho
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Examining a road crossing
+# Examining a road crossing
 
 A small car is on the left and ahead there is a striped road crossing. Further up the road there is a parking sign. The dashboard indicates MANUAL mode and zero throttle.
 
@@ -257,7 +258,7 @@ At the start of this arena video, ‘AUTO DRiVE’ is shown. To the right there 
 
 **Total time spent: 4 hours**
 
-# December 22: Retrospective · Returning to a basic line recogniser
+# Returning to a basic line recogniser
 
 A new version of our project contains a [LaneAssist](docs/lane-following.md) which identifies bright areas along horizontal lines and then fits curves to sets of these points. In the recorded analysis 80 out of 300 images passed this test – however, I still require labelled images to determine how many of these were correct.
 
@@ -265,7 +266,7 @@ A new version of our project contains a [LaneAssist](docs/lane-following.md) whi
 
 **Total time spent: 3 hours**
 
-# December 22: Retrospective · Lessons learnt
+# Lessons learnt
 
 Making it to the semi-finals at iT Bombay was a proud moment. One video that I frequently re-watch is where BOTH becomes NONE.
 
@@ -278,8 +279,6 @@ For a subsequent run I wish to have the video, steering command and ESP32 respon
 # December 22: Creating a GitHub site
 
 I wanted to allow others to follow our progress from initial printed components through to the camera view on the test track. Raspberry pi code is in the ‘src/’ directory and ESP32 code in ‘firmware/’. Video recordings are stored in the same folder as the project notes – both in the ‘docs/’ directory.
-
-I added my analysis files to the ‘main’ branch and included both a [parts list](BOM.csv) and links to the [video recordings](docs/media.md) in the README. As mentioned, I renamed the journal file to ‘JOURNAL.md’ and so updated relevant links. The screenshot shows the state of the site immediately following this renaming.
 
 [View GitHub site](https://github.com/Dhairya-Dev-Singh/Autonomous-Car) (22nd December – one branch and renamed journal) .
 
