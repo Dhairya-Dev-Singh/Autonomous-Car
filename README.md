@@ -12,7 +12,7 @@ A four-wheel miniature car with a printed chassis, servo steering and a camera l
 | Mechanical assembly | Camera view | Lane estimate |
 |:---:|:---:|:---:|
 | ![Chassis](docs/journal/chassis.webp) | ![Crossing](docs/journal/track.webp) | ![Overlay](docs/journal/crossing.png) |
-| [Printed parts and steering](JOURNAL.md#04--3d-modelling-the-chassis) | [Practice video](docs/journal/video/practice.mp4) | [Arena overlay](docs/journal/video/overlay.mp4) |
+| [Printed parts and steering](JOURNAL.md#december-22-retrospective--3d-modelling-the-chassis) | [Practice video](docs/journal/video/practice.mp4) | [Arena overlay](docs/journal/video/overlay.mp4) |
 
 The Raspberry Pi processes the RealSense image. The lane detector samples bright markings across the road, fits curves and estimates where to steer. An ESP32 handles motor and servo signals through [DIRECT_V1](firmware/README.md).
 
