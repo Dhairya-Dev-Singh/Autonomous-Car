@@ -2,7 +2,7 @@
 
 | Goal | Start here |
 |---|---|
-| Follow the physical build | [Journal](../journal.md) · [Bill of materials](../BOM.csv) |
+| Follow the physical build | [Journal](../JOURNAL.md) · [Bill of materials](../BOM.csv) |
 | See the recorded runs | [Video library](media.md) |
 | Set the crop and inspect lane fits | [Lane preview](lane-following.md) |
 | Replay stop decisions | [Urban controller](urban.md) |

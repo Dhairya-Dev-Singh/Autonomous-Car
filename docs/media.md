@@ -1,6 +1,6 @@
 # Recorded runs
 
-[Project](../README.md) · [Journal](../journal.md)
+[Project](../README.md) · [Journal](../JOURNAL.md)
 
 Open a clip and select **View raw** or **Download** if GitHub shows a file preview. The onboard videos include existing overlays. Use the plain clip for a fresh detector pass.
 

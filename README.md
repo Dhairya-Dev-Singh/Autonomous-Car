@@ -3,7 +3,7 @@
 **Techfest, IIT Bombay · Semifinalist**  
 A four-wheel miniature car with a printed chassis, servo steering and a camera looking forward from the rear of the car.
 
-[Build journal](journal.md) · [Components](BOM.csv) · [Circuit](docs/journal/circuit.svg) · [Video library](docs/media.md) · [Pi setup](docs/lane-following.md)
+[Build journal](JOURNAL.md) · [Components](BOM.csv) · [3D model](hardware/) · [Circuit](docs/journal/circuit.webp) · [Video library](docs/media.md) · [Pi setup](docs/lane-following.md)
 
 ![Assembled car with the Pi, active cooler, wiring and camera support](docs/journal/assembled.webp)
 
@@ -12,7 +12,7 @@ A four-wheel miniature car with a printed chassis, servo steering and a camera l
 | Mechanical assembly | Camera view | Lane estimate |
 |:---:|:---:|:---:|
 | ![Chassis](docs/journal/chassis.webp) | ![Crossing](docs/journal/track.webp) | ![Overlay](docs/journal/crossing.png) |
-| [Printed parts and steering](journal.md#04--3d-modelling-the-chassis) | [Practice video](docs/journal/video/practice.mp4) | [Arena overlay](docs/journal/video/overlay.mp4) |
+| [Printed parts and steering](JOURNAL.md#04--3d-modelling-the-chassis) | [Practice video](docs/journal/video/practice.mp4) | [Arena overlay](docs/journal/video/overlay.mp4) |
 
 The Raspberry Pi processes the RealSense image. The lane detector samples bright markings across the road, fits curves and estimates where to steer. An ESP32 handles motor and servo signals through [DIRECT_V1](firmware/README.md).
 
@@ -32,9 +32,17 @@ PYTHONPATH=src python -m urban docs/example.jsonl
 
 The first replay writes a video and JSONL log. The second prints proposed commands. [Urban replay notes](docs/urban.md) explain the supplied observations and scripted manoeuvres.
 
+## Mechanical design and wiring
+
+[Browse the Car_3D archives](hardware/) for 40 individual STEP parts from the DukeDoks DKS-Basic design, plus conversion and optimisation reports. Open the parts individually in a STEP-compatible CAD editor.
+
+![Vehicle circuit concept including motor driver and cutoff](docs/journal/circuit.webp)
+
+The illustration is a layout reference. Verify actual power rails and pin assignments before wiring.
+
 ## Rebuilding the car
 
 - [BOM.csv](BOM.csv) lists parts and quantities for one build. Amazon India searches are sourcing leads. Blank USD prices need a confirmed listing. Check model markings, ratings and dimensions before ordering.
 - [Control diagram](docs/journal/circuit.svg) shows signal assignments. Confirm GPIO26 and the power wiring on the actual chassis. The firmware watchdog coasts after 250 ms without a drive command.
-- [Build journal](journal.md) covers assembly, calibration and the timing issues visible in the recordings. The 80 hours are retrospective estimates.
+- [Build journal](JOURNAL.md) covers assembly, calibration and the timing issues visible in the recordings. The 83.7 hours are retrospective estimates.
 - [Software guide](docs/README.md) covers the camera preview, test scope and upstream licence.
