@@ -284,6 +284,4 @@ I wanted to allow others to follow our progress from initial printed components 
 
 ![GitHub site](docs/journal/github.webp)
 
-[Watch runs](docs/media.md) | [Parts list](BOM.csv) | [Project summary](README.md)
-
 **Total time spent: 3.7 hours**
