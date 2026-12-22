@@ -2,7 +2,7 @@ component,quantity,purpose,purchase_link,price_usd
 Raspberry Pi 5,1,Vision and decision processing,https://www.amazon.in/dp/B0CK3L9WD3,173.31
 Raspberry Pi 5 active cooler,1,Processor cooling,https://www.amazon.in/dp/B0CLXZBR5P,7.68
 microSD card,1,Pi boot storage if using microSD,https://www.amazon.in/dp/B0GWW13HC3,15.13
-Intel RealSense D455i,1,Forward camera - confirm suffix on label,https://www.amazon.in/s?k=Intel+RealSense+D455i,
+Intel RealSense D455i,1,Forward camera - confirm suffix on label,https://amzn.in/d/0aWOXchY,593.76
 RealSense USB 3 data cable,1,Camera connection,https://www.amazon.in/dp/B07WV94SHR,24.66
 ESP32 development board,1,Motor and steering controller,https://www.amazon.in/dp/B0D6GDV77P,6.05
 USB data cable ESP32,1,Serial commands and telemetry,https://www.amazon.in/dp/B09MNFNNVZ,1.28
