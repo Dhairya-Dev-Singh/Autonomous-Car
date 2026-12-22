@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mac control dashboard</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #10151d; color: #e8edf5; font: 15px system-ui, sans-serif; }
+    header { padding: 22px 28px; background: #171e29; border-bottom: 1px solid #2b3545; }
+    h1 { margin: 0; color: #35e879; font-size: 28px; }
+    header p { margin: 5px 0 0; color: #aab7c9; }
+    main { display: grid; grid-template-columns: minmax(450px, 1fr) 390px; gap: 18px; padding: 18px; }
+    section { background: #171e29; border: 1px solid #2b3545; border-radius: 16px; padding: 16px; }
+    img { width: 100%; min-height: 280px; display: block; object-fit: contain; background: #05080c; border-radius: 12px; }
+    button, input, select { font: inherit; color: #f5f7fb; background: #2b3950; border: 1px solid #39485d; border-radius: 9px; padding: 10px 13px; }
+    button { cursor: pointer; } button:hover { filter: brightness(1.15); }
+    #start { background: #119447; } #stop { background: #d63242; font-weight: 700; }
+    #armToggle { background: #b57a12; font-weight: 700; }
+    #recordStart { background: #9b2c52; font-weight: 700; }
+    #recordStop { background: #7a4354; } #recordStop:disabled, #recordStart:disabled { opacity: .55; cursor: not-allowed; }
+    #recordStatus { color: #ffcf70; font-size: 13px; }
+    .record-link { color: #8bc5ff; font-size: 13px; }
+    .bar, .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 12px 0; }
+    .chip { padding: 6px 10px; border-radius: 14px; background: #242d3b; border: 1px solid #526078; }
+    .ok { color: #77f3a6; border-color: #238d54; } .bad { color: #ff8792; border-color: #a43b4b; }
+    #reason { margin: 12px 0; padding: 12px; border-radius: 10px; background: #202b3c; font-weight: 600; }
+    .status { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .status div { padding: 10px; background: #202a39; border-radius: 9px; }
+    .status b { display: block; color: #8998ad; font-size: 12px; margin-bottom: 3px; }
+    .pad { display: grid; grid-template-columns: repeat(3, 72px); justify-content: center; gap: 9px; margin: 12px 0; }
+    .pad button { height: 62px; font-size: 25px; } .up { grid-column: 2; }
+    .left { grid-column: 1; grid-row: 2; } .stopkey { grid-column: 2; grid-row: 2; }
+    .right { grid-column: 3; grid-row: 2; } .down { grid-column: 2; }
+    .warning { margin-top: 12px; padding: 12px; border: 1px solid #c69319; border-radius: 10px; background: #3b2d12; color: #ffd865; }
+    #log { height: 150px; overflow: auto; padding: 9px; border-radius: 9px; background: #0b0f15; white-space: pre-wrap; font: 12px ui-monospace, monospace; }
+    .small { color: #9eacc0; font-size: 13px; }
+    .tuning { padding: 12px; margin: 12px 0; border: 1px solid #2b3545; border-radius: 10px; background: #202a39; }
+    .tuning label { display: inline-flex; align-items: center; gap: 8px; margin: 5px 12px 5px 0; }
+    .tuning input[type=range] { width: min(360px, 70%); vertical-align: middle; }
+    .tuning input[type=number] { width: 72px; padding: 7px; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 10px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mac Vehicle Dashboard</h1>
+    <p>Dashboard runs on the Mac; lane processing and ESP32 safety remain on the Raspberry Pi.</p>
+  </header>
+  <main>
+    <section>
+      <div class="chips" id="conn"></div>
+      <img id="video" alt="Raspberry Pi camera stream">
+      <div id="reason">Connecting to Raspberry Pi...</div>
+      <div class="bar">
+        <input id="pi" size="31" placeholder="http://127.0.0.1:8000">
+        <button id="connect">Connect</button>
+        <button id="start">START</button>
+        <button id="competition" title="Disarm and wait for red then green. STOP cancels.">Competition mode</button>
+        <span id="raceState" role="status"></span><small id="cameraCheck"></small>
+        <button id="stop">STOP</button>
+        <button id="armToggle">ARM</button>
+        <button id="auto">AUTO</button>
+        <button id="manual">MANUAL</button>
+        <select id="view"><option value="color">Camera + overlay</option><option value="mask">White mask</option><option value="depth">Depth</option></select>
+        <select id="recordDuration"><option value="15">Record 15 s</option><option value="30" selected>Record 30 s</option><option value="60">Record 60 s</option></select>
+        <button id="recordStart">● Record camera</button>
+        <button id="recordStop" disabled>Stop recording</button>
+        <span id="recordStatus">Recording ready</span>
+      </div>
+      <div class="bar"><a id="recordRaw" class="record-link" hidden download>Download raw video</a><a id="recordOverlay" class="record-link" hidden download>Download overlay video</a></div>
+      <div class="tuning">
+        <label>Speed <output id="speedValue">45</output>%</label>
+        <input id="speed" type="range" min="0" max="100" step="1" value="45">
+        <div>
+          <label>Servo left <input id="servoLeft" type="number" min="0" max="180" value="50">°</label>
+          <label>Centre <input id="servoCenter" type="number" min="0" max="180" value="85">°</label>
+          <label>Servo right <input id="servoRight" type="number" min="0" max="180" value="120">°</label>
+          <button id="saveServo">Save calibration</button>
+        </div>
+        <div>
+          <label><input id="obstacleEnabled" type="checkbox" checked> Obstacle stop enabled</label>
+        </div>
+        <div>
+          <label><input id="invertSteer" type="checkbox"> Invert AUTO steering</label>
+        </div>
+        <div>
+          <label>Single boundary speed limit <input id="partialSpeed" type="number" min="0" max="100" step="1" value="25"> %</label>
+          <span id="lossPolicy"></span>
+        </div>
+        <div>
+          <label>Vertical detection area <output id="detectHeightValue">75</output>%</label>
+          <input id="detectHeight" type="range" min="40" max="100" step="5" value="75">
+        </div>
+        <div>
+          <label>Near scan cutoff <output id="scanBottomValue">72</output>%</label>
+          <input id="scanBottom" type="range" min="50" max="95" step="1" value="72">
+        </div>
+        <div class="small">Speed applies to both MANUAL and AUTO. Servo values are sent to the Pi and used immediately.</div>
+      </div>
+<div class="bar" role="group" aria-label="Lane to follow">
+  <strong>Follow lane</strong>
+  <button data-lane="adaptive" disabled>Adaptive lanes</button>
+  <button data-lane="single" disabled>Single lane</button>
+  <button data-lane="left" disabled>← Left lane</button>
+  <button data-lane="right" disabled>Right lane →</button>
+  <span class="small" id="laneHint" role="status">Connecting…</span>
+</div>
+      <div class="pad">
+        <button class="up" data-command="forward">▲</button>
+        <button class="left" data-command="left">◀</button>
+        <button class="stopkey" data-command="stop">■</button>
+        <button class="right" data-command="right">▶</button>
+        <button class="down" data-command="reverse">▼</button>
+      </div>
+      <p class="small">Use the arrows only in MANUAL mode. Hold an arrow; releasing it sends STOP.</p>
+      <div class="warning">Bench test with wheels lifted, motor battery disconnected, and a physical stop available.</div>
+      <pre id="log"></pre>
+    </section>
+    <section>
+      <div class="bar"><button id="reload">Reload status</button><button id="relearn">Re-learn lane width</button></div>
+      <div id="status" class="status"></div>
+    </section>
+  </main>
+  <script>
+    const $ = s => document.querySelector(s);
+    let base = '';
+    function setBase(value) {
+      base = value.trim().replace(/\/$/, '');
+      localStorage.setItem('pi_dashboard_base', base);
+      $('#pi').value = base;
+      $('#video').src = base + '/stream/color?t=' + Date.now();
+    }
+    function initialBase() {
+      const fromUrl = new URLSearchParams(location.search).get('pi');
+      const saved = localStorage.getItem('pi_dashboard_base');
+      const practice = 'http://127.0.0.1:8000';
+      if (!fromUrl && saved === 'http://127.0.0.1:5000' && !localStorage.getItem('practice_port_migrated')) {
+        localStorage.setItem('practice_port_migrated', '1');
+        return practice;
+      }
+      return fromUrl || saved || practice;
+    }
+    async function get(path) { const r = await fetch(base + path); return r.json(); }
+    async function post(path, body) {
+      const r = await fetch(base + path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body || {})});
+      return r.json();
+    }
+const laneButtons = document.querySelectorAll('[data-lane]');
+let savingLane = false;
+function renderLane(s) {
+  const known = ['adaptive','single','left','right'].includes(s.lane_side);
+  for (const button of laneButtons) {
+    const selected = button.dataset.lane === s.lane_side;
+    button.setAttribute('aria-pressed', String(selected));
+    button.style.background = selected ? '#08754b' : '';
+    button.disabled = !known || !!s.armed || savingLane || !!s.navigation || !!s.competition || !!s.competition_only;
+  }
+  const nav = s.navigation;
+  $('#laneHint').textContent = s.mapless ? 'Keep right · stay straight past bus lanes' : nav ?
+    [`${s.preview ? "Preview · motors off" : "Route"} ${nav.node} → ${nav.goal}`, `${nav.remaining_m} m left`, nav.stop ||
+      (nav.next_edge ? 'Next ' + nav.next_edge.join(' → ') : 'Final segment'),
+      nav.clear_course ? 'Empty course' : 'Junction stop'].join(' · ') :
+    !known ? 'Lane selection unavailable' :
+    savingLane ? 'Saving…' : s.lane_side === 'adaptive' ?
+    [s.layout || 'Acquiring', s.road_feature || 'ROAD', s.armed ? 'Disarm to switch lanes' : 'Follows the current lane'].join(' · ') :
+    s.armed ? 'Disarm to switch lanes' :
+    s.lane_side === 'single' ? 'Follow the current lane' : 'Uses the center divider';
+}
+for (const button of laneButtons) {
+  button.onclick = async () => {
+    const lane_side = button.dataset.lane;
+    savingLane = true;
+    laneButtons.forEach(b => b.disabled = true);
+    try {
+      const reply = await post('/api/params', {lane_side});
+      if (reply.lane_side !== lane_side) throw Error(reply.error || 'Update the Pi controller');
+    } catch (error) {
+      alert('Lane setting failed. ' + error.message);
+    } finally {
+      savingLane = false;
+    }
+  };
+}
+    function command(command) { return post('/api/manual', {command}); }
+    async function loadParams() {
+      try {
+        const p = await get('/api/params');
+        $('#speed').value = p.base_speed;
+        $('#speedValue').value = p.base_speed;
+        $('#speedValue').textContent = p.base_speed;
+        $('#servoLeft').value = p.servo_left;
+        $('#servoCenter').value = p.servo_center;
+        $('#servoRight').value = p.servo_right;
+        $('#obstacleEnabled').checked = !!p.obstacle_enabled;
+        $('#invertSteer').checked = !!p.invert_steer;
+        $('#partialSpeed').value = p.lost_speed ?? 25;
+        $('#lossPolicy').textContent = 'both_missing_timeout_s' in p
+          ? 'Legacy controller · loss timeout ' + p.both_missing_timeout_s + ' s'
+          : 'Auto stops on lane loss and resumes on reacquisition';
+        const detectHeight = Math.round((p.detect_height_fraction ?? 0.75) * 100);
+        $('#detectHeight').value = detectHeight;
+        $('#detectHeightValue').textContent = detectHeight;
+        const scanBottom = Math.round((p.scan_bottom ?? 0.72) * 100);
+        $('#scanBottom').value = scanBottom;
+        $('#scanBottomValue').textContent = scanBottom;
+      } catch (e) {}
+    }
+    let speedTimer;
+    $('#speed').oninput = e => {
+      $('#speedValue').textContent = e.target.value;
+      clearTimeout(speedTimer);
+      speedTimer = setTimeout(() => post('/api/params', {base_speed:+e.target.value}), 80);
+    };
+    $('#saveServo').onclick = () => post('/api/params', {
+      servo_left:+$('#servoLeft').value,
+      servo_center:+$('#servoCenter').value,
+      servo_right:+$('#servoRight').value
+    });
+    $('#obstacleEnabled').onchange = e => post('/api/params', {obstacle_enabled:e.target.checked});
+    $('#invertSteer').onchange = e => post('/api/params', {invert_steer:e.target.checked});
+    $('#partialSpeed').onchange = e => post('/api/params', {lost_speed:+e.target.value});
+    let detectHeightTimer;
+    $('#detectHeight').oninput = e => {
+      $('#detectHeightValue').textContent = e.target.value;
+      clearTimeout(detectHeightTimer);
+      detectHeightTimer = setTimeout(() => post('/api/params', {
+        detect_height_fraction:+e.target.value / 100
+      }), 100);
+    };
+    let scanBottomTimer;
+    $('#scanBottom').oninput = e => {
+      $('#scanBottomValue').textContent = e.target.value;
+      clearTimeout(scanBottomTimer);
+      scanBottomTimer = setTimeout(() => post('/api/params', {
+        scan_bottom:+e.target.value / 100
+      }), 100);
+    };
+    $('#connect').onclick = () => { setBase($('#pi').value); loadParams(); };
+    $('#competition').onclick=async()=>{
+  try {const r=await post('/api/competition',{});if(r.error)alert(r.error);}
+  catch(e){alert('Check Pi connection and competition status');}
+};
+function showRace(s){
+  const g=s.camera_geometry;
+  if(g) document.getElementById('cameraCheck').textContent=g.measured?
+    `RGB ${g.width}×${g.height} · ${g.width_fov_deg}° × ${g.height_fov_deg}° · mount settings ${g.cam_height_cm} cm / ${g.cam_tilt_deg}°`:
+    'Camera calibration unavailable';
+  const info=document.getElementById('cameraCheck');
+  if(!g) info.textContent=s.camera || 'Waiting for camera';
+  info.textContent+=s.depth_valid==null?' · No depth':' · Depth valid '+Math.round(100*s.depth_valid)+'%';
+  if(s.rgbd_preview) info.textContent+=' · Motors off · '+(s.detections||[]).map(d=>d.label).join(', ');
+  $('#competition').disabled=!!(s.competition||s.competition_only||s.armed||s.rgbd_preview||s.navigation);
+  $('#competition').style.background=s.competition?'#117158':'#5545ae';
+  $('#raceState').textContent=s.competition?'Competition · local CV · '+s.start_signal+' · STOP cancels':'';
+  ['start','armToggle','auto','manual'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=!!(s.competition||s.competition_only||s.rgbd_preview);});
+  if(s.practice){
+    $('#start').disabled=s.armed||s.start_signal!=='READY FOR START';
+    $('#raceState').textContent='Practice · '+s.start_signal+' · STOP cancels';
+  }
+}
+$('#start').onclick = () => post('/api/arm', {armed:true});
+    $('#stop').onclick = () => { post('/api/arm', {armed:false}); command('stop'); };
+    let armedUi = false;
+    $('#armToggle').onclick = async () => {
+      const next = !armedUi;
+      await post('/api/arm', {armed:next});
+      armedUi = next;
+      $('#armToggle').textContent = next ? 'DISARM' : 'ARM';
+      $('#armToggle').style.background = next ? '#d63242' : '#b57a12';
+    };
+    $('#auto').onclick = () => post('/api/mode', {mode:'AUTO'});
+    $('#manual').onclick = () => post('/api/mode', {mode:'MANUAL'});
+    $('#relearn').onclick = () => post('/api/relearn');
+    function renderRecording(r) {
+      if (!r) return;
+      const active = !!r.active;
+      $('#recordStart').disabled = active;
+      $('#recordStop').disabled = !active;
+      if (active) {
+        $('#recordStatus').textContent = `Recording ${r.elapsed ?? 0}s / ${r.duration ?? 0}s`;
+      } else if (r.overlay_url) {
+        $('#recordStatus').textContent = `Saved ${r.frame_count ?? 0} frames`;
+        const raw = $('#recordRaw'), overlay = $('#recordOverlay');
+        raw.href = base + r.raw_url; raw.hidden = false;
+        overlay.href = base + r.overlay_url; overlay.hidden = false;
+      } else {
+        $('#recordStatus').textContent = 'Recording ready';
+      }
+    }
+    $('#recordStart').onclick = async () => {
+      const r = await post('/api/recording/start', {seconds:+$('#recordDuration').value});
+      renderRecording(r.recording);
+    };
+    $('#recordStop').onclick = async () => {
+      const r = await post('/api/recording/stop');
+      renderRecording(r.recording);
+    };
+    $('#reload').onclick = () => poll();
+    $('#view').onchange = e => $('#video').src = base + '/stream/' + e.target.value + '?t=' + Date.now();
+    let holdTimer = null;
+    function beginHold(cmd) {
+      clearInterval(holdTimer);
+      command(cmd);
+      holdTimer = setInterval(() => command(cmd), 70);
+    }
+    function endHold() {
+      clearInterval(holdTimer);
+      holdTimer = null;
+      command('stop');
+    }
+    document.querySelectorAll('[data-command]').forEach(button => {
+      button.onpointerdown = e => { e.preventDefault(); beginHold(button.dataset.command); };
+      button.onpointerup = e => { e.preventDefault(); endHold(); };
+      button.onpointercancel = endHold;
+      button.onpointerleave = endHold;
+    });
+    let keyCommand = null;
+    const heldKeys = new Set();
+    const arrowKeys = new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
+    function combinedKeyCommand() {
+      const forward = heldKeys.has('ArrowUp');
+      const reverse = heldKeys.has('ArrowDown');
+      const left = heldKeys.has('ArrowLeft');
+      const right = heldKeys.has('ArrowRight');
+      if (forward && left) return 'forward_left';
+      if (forward && right) return 'forward_right';
+      if (reverse && left) return 'reverse_left';
+      if (reverse && right) return 'reverse_right';
+      if (forward) return 'forward';
+      if (reverse) return 'reverse';
+      if (left) return 'left';
+      if (right) return 'right';
+      return 'stop';
+    }
+    function updateKeyboardCommand() {
+      const commandNow = combinedKeyCommand();
+      if (commandNow === keyCommand) return;
+      keyCommand = commandNow;
+      if (commandNow === 'stop') {
+        endHold();
+      } else {
+        post('/api/mode', {mode:'MANUAL'});
+        beginHold(commandNow);
+      }
+    }
+    document.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT') return;
+      if (arrowKeys.has(e.key)) {
+        e.preventDefault();
+        heldKeys.add(e.key);
+        updateKeyboardCommand();
+      }
+      if (e.code === 'Space') { e.preventDefault(); post('/api/arm', {armed:false}); command('stop'); }
+    });
+    document.addEventListener('keyup', e => {
+      if (arrowKeys.has(e.key)) {
+        e.preventDefault();
+        heldKeys.delete(e.key);
+        updateKeyboardCommand();
+      }
+    });
+    window.addEventListener('blur', () => { heldKeys.clear(); keyCommand = null; endHold(); });
+    async function poll() {
+      try {
+        const s = await get('/api/status'), l = s.link;
+        armedUi = !!s.armed;
+        renderLane(s);showRace(s);
+        $('#armToggle').textContent = armedUi ? 'DISARM' : 'ARM';
+        $('#armToggle').style.background = armedUi ? '#d63242' : '#b57a12';
+        $('#conn').innerHTML = '<span class="chip '+(l.connected?'ok':'bad')+'">ESP32 '+(l.port || 'not connected')+'</span>' +
+          '<span class="chip '+(s.camera_state === 'OK'?'ok':'bad')+'">'+s.camera_state+' '+(s.camera || '')+'</span>';
+        $('#reason').textContent = s.reason;
+        const espState = l.esp_state === 1 ? 'ARMED' : l.esp_state === 2 ? 'ESTOP' : l.esp_state === 0 ? 'DISARMED' : 'unknown';
+        const values = [['state',s.state],['mode',s.mode],['lane',s.lane_mode],['memory',s.lane_memory?'HOLD':'no'],['speed %',s.speed],['steer',s.steer],['servo°',s.servo],['sent ESP',l.sent_text || '-'],['ESP state',espState],['obstacle m',s.obstacle_m ?? '-'],['obstacle',s.obstacle_latched?'DISARMED':'clear'],['serial TX',l.tx],['ESP status',l.last_rx || '-']];
+        $('#status').innerHTML = values.map(v => '<div><b>'+v[0]+'</b>'+v[1]+'</div>').join('');
+        renderRecording(s.recording);
+      } catch (e) { renderLane({});
+        for (const id of ['start','armToggle','auto','manual','competition']) document.getElementById(id).disabled = true;
+        $('#conn').textContent = 'Disconnected';
+        $('#reason').textContent = 'Cannot reach '+base+' · Practice uses port 8000'; }
+      setTimeout(poll, 300);
+    }
+    async function logs() { try { $('#log').textContent = (await get('/api/log')).join('\n'); } catch(e) {} setTimeout(logs, 1000); }
+    setBase(initialBase()); loadParams(); poll(); logs();
+  </script>
+</body>
+</html>
