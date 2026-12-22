@@ -1,0 +1,6 @@
+{"time":0,"steer":0.1,"front":1}
+{"time":0.1,"steer":0.1,"front":0.3}
+{"time":0.2,"steer":0.1,"front":1,"stop":true}
+{"time":0.3,"steer":0.1,"front":1,"signal":"red"}
+{"time":0.4,"steer":0.1,"front":1,"signal":"green"}
+{"time":0.5,"steer":0.1,"front":1,"estop":true}

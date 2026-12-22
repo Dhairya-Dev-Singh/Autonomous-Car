@@ -17,3 +17,5 @@ Upstream lane-change code remains unused. Steering is an image-derived estimate,
 not a calibrated wheel angle or servo command.
 
 Trailing whitespace in the vendored Python sources was normalized.
+
+The [urban replay](../../urban.py) consumes the local pipeline output. Its manoeuvres are separate from upstream lane-change routines.

@@ -48,4 +48,4 @@ tests/      Offline tests using recorded or generated frames
 
 ## Status
 
-ESP32 DIRECT_V1 firmware and a BFMC-derived lane detection/steering preview are implemented. See [lane-following setup and validation](docs/lane-following.md). Six offline regression tests pass; camera calibration and closed-loop motor integration remain pending. This is not yet competition-ready.
+ESP32 DIRECT_V1 and [lane preview](docs/lane-following.md) are separate from physical driving. The [urban replay](docs/urban.md) accepts observations or aligned RGB-D recordings and prints proposed commands. It includes experimental sign, signal, crossing and range cues plus scripted manoeuvres. Camera calibration, automatic scene decisions, actuator integration and track validation are pending.

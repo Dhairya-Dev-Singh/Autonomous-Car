@@ -37,7 +37,7 @@ The physical battery cutoff remains independent of this firmware.
 
 ## Integration status
 
-This new repository has no Pi driving application yet. Earlier Pi packages
+The [Pi replay](../docs/urban.md) prints candidate D commands only. Its sign, scale and timing are unverified. X does not latch an emergency stop. Earlier Pi packages
 expect A/X and S state messages, and are incompatible with DIRECT_V1.
 Upload only for a controlled bench check with wheels raised. First check P,
 zero throttle, steering direction, and command timeout before a driving run.
